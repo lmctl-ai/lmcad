@@ -1,5 +1,4 @@
 # A posed multi-shape model, a toy robot built from a box, spheres and cylinders on a floor. Ported from lmmagnum/lmfilament examples/model-viewer.lms (Magnum Python "Model viewer").
-out = ARGV.len() > 0 ? ARGV[0] : "build/model-viewer.dslb";
 mkdir("images");
 mkdir("build");
 p = _lmcode_ cli="lmcad" install="github:lmctl-ai/lmcad@latest";
@@ -23,9 +22,8 @@ scene.fill_light(0.8, -0.2, 0.9, 0.2);
 scene.camera(35.0, 4.0, 2.5, 7.0, 0.0, 0.2, 0.0);
 scene.render_png("images/model-viewer.png", 640, 640);
 end _lmcode_
-savedsl(p, out);
 # run the bytecode with the host it was compiled against (10 min limit; system() defaults to 60 s)
-r = system(concat(dsl_cli(p), ["--lmcode", out]), 600000);
-if (r.code != 0) { println(r.stderr + r.stdout); }
-assert(r.code == 0);
+r = run_lmcode(p);
+if (!r.ok) { println(r.stderr + r.stdout); }
+assert(r.ok);
 println("wrote images/model-viewer.png");

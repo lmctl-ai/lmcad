@@ -7,7 +7,6 @@
 # Scaled to a mean C-C bond of 1.44 angstrom, the cage is 7.1 angstrom across,
 # the measured diameter of C60.
 # Writes images/buckyball.png (900x640).
-out = ARGV.len() > 0 ? ARGV[0] : "build/buckyball.dslb";
 mkdir("images");
 mkdir("build");
 p = _lmcode_ cli="lmcad" install="github:lmctl-ai/lmcad@latest";
@@ -100,9 +99,8 @@ scene.assert_close(2.0 * rmax * scale, 7.1, 0.05);
 scene.camera(30.0, 3.0, 4.5, 17.5, 0.0, 0.0, 0.0);
 scene.render_png("images/buckyball.png", 900, 640);
 end _lmcode_
-savedsl(p, out);
 # run the bytecode with the host it was compiled against (10 min limit; system() defaults to 60 s)
-r = system(concat(dsl_cli(p), ["--lmcode", out]), 600000);
-if (r.code != 0) { println(r.stderr + r.stdout); }
-assert(r.code == 0);
+r = run_lmcode(p);
+if (!r.ok) { println(r.stderr + r.stdout); }
+assert(r.ok);
 println("wrote images/buckyball.png");

@@ -7,7 +7,6 @@
 # match the point-dipole law |E| = p / r^3 (p = 2q); at r = 20 it agrees
 # to better than 0.4 %.
 # Writes images/dipole-field.png (900x600).
-out = ARGV.len() > 0 ? ARGV[0] : "build/dipole-field.dslb";
 mkdir("images");
 mkdir("build");
 p = _lmcode_ cli="lmcad" install="github:lmctl-ai/lmcad@latest";
@@ -57,9 +56,8 @@ for (ix in range(0, 17)) {
 scene.camera(30.0, 0.0, 15.5, 12.5, 0.0, -0.8, 0.4);
 scene.render_png("images/dipole-field.png", 900, 600);
 end _lmcode_
-savedsl(p, out);
 # run the bytecode with the host it was compiled against (10 min limit; system() defaults to 60 s)
-r = system(concat(dsl_cli(p), ["--lmcode", out]), 600000);
-if (r.code != 0) { println(r.stderr + r.stdout); }
-assert(r.code == 0);
+r = run_lmcode(p);
+if (!r.ok) { println(r.stderr + r.stdout); }
+assert(r.ok);
 println("wrote images/dipole-field.png");

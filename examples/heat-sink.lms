@@ -9,7 +9,6 @@
 #    checks its volume against the analytic value.
 # 2. lmplot draws R_th(S) beside the render.
 # Writes images/heat-sink.png (900x540).
-out = ARGV.len() > 0 ? ARGV[0] : "build/heat-sink.dslb";
 mkdir("images");
 mkdir("build");
 
@@ -66,11 +65,10 @@ scene.box(76.0, 1.6, 76.0, material().color(0.10, 0.42, 0.26).roughness(0.8)).po
 scene.camera(30.0, 135.0, 105.0, 150.0, 0.0, 8.0, 0.0);
 scene.render_ppm("build/heat-sink-3d.ppm", 400, 440);
 end _lmcode_
-savedsl(cad, "build/heat-sink-3d.dslb");
 # run the bytecode with the host it was compiled against (10 min limit; system() defaults to 60 s)
-r = system(concat(dsl_cli(cad), ["--lmcode", "build/heat-sink-3d.dslb"]), 600000);
-if (r.code != 0) { println(r.stderr + r.stdout); }
-assert(r.code == 0);
+r = run_lmcode(cad);
+if (!r.ok) { println(r.stderr + r.stdout); }
+assert(r.ok);
 
 p = _lmcode_ cli="lmplot" install="github:lmctl-ai/lmplot@latest";
 let w = 0.06;
@@ -140,9 +138,8 @@ plot.cmd("plot $SWEEP using 2:3 with linespoints lw 2.6 pt 7 ps 1.0 lc rgb '#1d4
 plot.cmd("unset multiplot");
 plot.close();
 end _lmcode_
-savedsl(p, out);
 # run the bytecode with the host it was compiled against (10 min limit; system() defaults to 60 s)
-r = system(concat(dsl_cli(p), ["--lmcode", out]), 600000);
-if (r.code != 0) { println(r.stderr + r.stdout); }
-assert(r.code == 0);
+r = run_lmcode(p);
+if (!r.ok) { println(r.stderr + r.stdout); }
+assert(r.ok);
 println("wrote images/heat-sink.png");

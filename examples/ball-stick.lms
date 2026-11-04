@@ -1,7 +1,6 @@
 // A water molecule with its real 104.5 degree H-O-H angle (bond lengths are
 // stretched for legibility). Endpoint tubes make the bond geometry independent
 // of the coordinate system, which also suits trajectory segments.
-out = ARGV.len() > 0 ? ARGV[0] : "build/ball-stick.dslb";
 mkdir("images");
 mkdir("build");
 p = _lmcode_ cli="lmcad" install="github:lmctl-ai/lmcad@latest";
@@ -20,9 +19,8 @@ scene.fill_light(0.8, -0.2, 0.8, 0.25);
 scene.background(0.035, 0.045, 0.07);
 scene.render_png("images/ball-stick.png", 640, 480);
 end _lmcode_
-savedsl(p, out);
 # run the bytecode with the host it was compiled against (10 min limit; system() defaults to 60 s)
-r = system(concat(dsl_cli(p), ["--lmcode", out]), 600000);
-if (r.code != 0) { println(r.stderr + r.stdout); }
-assert(r.code == 0);
+r = run_lmcode(p);
+if (!r.ok) { println(r.stderr + r.stdout); }
+assert(r.ok);
 println("wrote images/ball-stick.png");

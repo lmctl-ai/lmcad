@@ -10,7 +10,6 @@
 #    the same B-rep volume, A * 400 mm^3.
 # 2. lmplot compares I and deflection.
 # Writes images/beam-sections.png (900x700).
-out = ARGV.len() > 0 ? ARGV[0] : "build/beam-sections.dslb";
 mkdir("images");
 mkdir("build");
 
@@ -60,11 +59,10 @@ scene.box(620.0, 6.0, 470.0, material().color(0.86, 0.88, 0.90).roughness(0.9)).
 scene.camera(30.0, 60.0, 420.0, 860.0, -40.0, 50.0, 0.0);
 scene.render_ppm("build/beam-sections-3d.ppm", 900, 380);
 end _lmcode_
-savedsl(cad, "build/beam-sections-3d.dslb");
 # run the bytecode with the host it was compiled against (10 min limit; system() defaults to 60 s)
-r = system(concat(dsl_cli(cad), ["--lmcode", "build/beam-sections-3d.dslb"]), 600000);
-if (r.code != 0) { println(r.stderr + r.stdout); }
-assert(r.code == 0);
+r = run_lmcode(cad);
+if (!r.ok) { println(r.stderr + r.stdout); }
+assert(r.ok);
 
 p = _lmcode_ cli="lmplot" install="github:lmctl-ai/lmplot@latest";
 let area = 3200.0;
@@ -119,9 +117,8 @@ plot.cmd("plot $SEC using 1:4:5:xtic(strcol(2)[1:strstrt(strcol(2).'_','_')-1].(
 plot.cmd("unset multiplot");
 plot.close();
 end _lmcode_
-savedsl(p, out);
 # run the bytecode with the host it was compiled against (10 min limit; system() defaults to 60 s)
-r = system(concat(dsl_cli(p), ["--lmcode", out]), 600000);
-if (r.code != 0) { println(r.stderr + r.stdout); }
-assert(r.code == 0);
+r = run_lmcode(p);
+if (!r.ok) { println(r.stderr + r.stdout); }
+assert(r.ok);
 println("wrote images/beam-sections.png");

@@ -1,6 +1,5 @@
 # Keyframe tween: a sphere eases between two CSV keyframes in position and
 # colour; 30 numbered PNG frames plus a looping APNG.
-out = ARGV.len() > 0 ? ARGV[0] : "build/tween.dslb";
 mkdir("build");
 # Two keyframes (time, position, colour); the host reads them as CSV.
 write_file("build/keyframes.csv", "t,x,y,z,r,g,b\n0.0,-1.5,0.0,0.0,0.95,0.18,0.12\n1.0,1.5,0.7,0.0,0.12,0.55,0.95\n");
@@ -38,9 +37,8 @@ for (segment in range(0, keys.len() - 1)) {
 }
 movie.finish();
 end _lmcode_
-savedsl(p, out);
 # run the bytecode with the host it was compiled against (10 min limit; system() defaults to 60 s)
-r = system(concat(dsl_cli(p), ["--lmcode", out]), 600000);
-if (r.code != 0) { println(r.stderr + r.stdout); }
-assert(r.code == 0);
+r = run_lmcode(p);
+if (!r.ok) { println(r.stderr + r.stdout); }
+assert(r.ok);
 println("wrote build/tween.apng and build/tween-0.png .. build/tween-29.png");

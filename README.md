@@ -87,7 +87,7 @@ export GITHUB_TOKEN=$(gh auth token)  # optional: avoids GitHub API rate limits 
 lmctl autorun https://raw.githubusercontent.com/lmctl-ai/lmcad/main/examples/gear-train.lms
 ```
 
-A program is an ordinary lmscript file with a `_dsl_` block that names the host. The block is compiled against the schema the `lmcad` binary reports, saved as bytecode, and run by that binary:
+A program is an ordinary lmscript file with a `_lmcode_` block that names the host. The block is compiled against the schema the `lmcad` binary reports, saved as bytecode, and run by that binary:
 
 ```
 out = ARGV.len() > 0 ? ARGV[0] : "private implementation detail";
@@ -99,10 +99,9 @@ scene.assert_close(shape.volume(), 24.0, 0.000001);
 scene.fit_camera(42.0, 1.2);
 scene.render_png("images/box.png", 640, 480);
 end _lmcode_
-savedsl(p, out);
-r = system(concat(dsl_cli(p), ["--lmcode", out]), 600000);   # run with the same host; system() defaults to a 60 s limit
-if (r.code != 0) { println(r.stderr + r.stdout); }
-assert(r.code == 0);
+r = run_lmcode(p);
+if (!r.ok) { println(r.stderr + r.stdout); }
+assert(r.ok);
 println("wrote images/box.png");
 ```
 
@@ -113,7 +112,7 @@ println("wrote images/box.png");
 - The renderer is a deterministic z-buffer rasteriser with diffuse plus Blinn-Phong shading: no shadows, reflections, transparency or text. Labels and charts come from a second host (the truss, beam and heat-sink figures use lmplot).
 - Sketches are straight-segment polygons, so arcs and involutes are approximated by points; there is no sweep along a path, loft, cone or torus (the spring is built from short tubes).
 - Host limits: sketch coordinates within ±500 units, part extent 1000, 2000 faces and 10,000 edges per shape, 1,000,000 triangles, 240 animation frames and 64 million total frame pixels. Model in mm, cm or m to stay inside them.
-- Inside a `_dsl_` block the language has `let`, `if`, `for`/`range`, arithmetic and `sin cos sqrt pow abs floor min max clamp lerp ease`; there are no arrays, user functions or `atan`, and outer lmscript variables are not visible.
+- Inside a `_lmcode_` block the language has `let`, `if`, `for`/`range`, arithmetic and `sin cos sqrt pow abs floor min max clamp lerp ease`; there are no arrays, user functions or `atan`, and outer lmscript variables are not visible.
 - Exchange formats are write-only STL/OBJ; STEP/IGES import and export are not built in.
 
 ## CLI

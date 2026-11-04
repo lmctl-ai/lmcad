@@ -2,7 +2,6 @@
 # aluminium plate (units: cm). The B-rep volume after the cuts is asserted,
 # 85.38 cm^3 = 230.5 g of 6061 (2.70 g/cm^3), 11 % lighter than the blank.
 # Writes images/plate-with-holes.png (900x600) and build/plate-with-holes.stl.
-out = ARGV.len() > 0 ? ARGV[0] : "build/plate-with-holes.dslb";
 mkdir("images");
 mkdir("build");
 p = _lmcode_ cli="lmcad" install="github:lmctl-ai/lmcad@latest";
@@ -29,9 +28,8 @@ scene.supersample(4);
 scene.render_png("images/plate-with-holes.png", 900, 600);
 scene.export_stl("build/plate-with-holes.stl");
 end _lmcode_
-savedsl(p, out);
 # run the bytecode with the host it was compiled against (10 min limit; system() defaults to 60 s)
-r = system(concat(dsl_cli(p), ["--lmcode", out]), 600000);
-if (r.code != 0) { println(r.stderr + r.stdout); }
-assert(r.code == 0);
+r = run_lmcode(p);
+if (!r.ok) { println(r.stderr + r.stdout); }
+assert(r.ok);
 println("wrote images/plate-with-holes.png");
