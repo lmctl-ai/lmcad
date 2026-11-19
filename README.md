@@ -8,6 +8,8 @@
 [![Latest release](https://img.shields.io/github/v/release/lmctl-ai/lmcad?label=release)](https://github.com/lmctl-ai/lmcad/releases)
 [![Examples: MIT](https://img.shields.io/badge/examples-MIT-blue.svg)](LICENSE-examples)
 
+**Documentation:** [lmctl.com/tools/lmcad](https://www.lmctl.com/tools/lmcad/) · [skill](https://www.lmctl.com/tools/lmcad/skill.html) · [guide](https://www.lmctl.com/tools/lmcad/guide.html) · [reference](https://www.lmctl.com/tools/lmcad/reference.html) · [tutorial](https://www.lmctl.com/tools/lmcad/tutorial.html)
+
 ### Machine design
 
 | Spur gears, 2:1 reduction | Compression spring, free vs 200 N | Air receiver cutaway |
