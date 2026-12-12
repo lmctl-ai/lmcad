@@ -2,6 +2,15 @@
 
 lmcad provides parametric 3D solids from lmscript: OpenCASCADE B-rep modelling, volume checks and a software renderer that writes PNG, APNG and STL without a GPU. This public repository holds only the README, docs, images, videos, examples and install script (MIT, `LICENSE-examples`). Implementation source lives privately in `lmctlhq/lmcad`.
 
+## Relationships
+
+```repo-map
+repo: lmctl-ai/lmcad
+depends_on: lmctl-ai/lmplot
+docs_for: lmctlhq/lmcad
+dependents: lmctl-ai/lmgallery, lmctl-ai/lmvideo, lmctlhq/lmfilament, lmctlhq/lmvideo
+```
+
 ## Layout
 
 - `README.md`: gallery of example results.
