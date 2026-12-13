@@ -15,6 +15,6 @@ From an empty directory, run the example using its absolute path. The verified r
 lmscript /path/to/lmcad/examples/box-volume.lms
 ```
 
-The [public workflow](../.github/workflows/public-ci.yml) runs on manual dispatch. It sets up Node.js 24, installs the pinned lmctl package and released hosts, validates README links and autorun targets, and checks examples with `lmscript --check`. It pins lmctl 0.2.420, which lacks `run_lmcode`, so the example check is expected to fail on the current examples until the pin is raised. The workflow's README validation step also passed locally.
+The [public workflow](../.github/workflows/public-ci.yml) runs on manual dispatch. It sets up Node.js 24, installs the pinned lmctl package and released hosts, validates README links and autorun targets, and checks examples with `lmscript --check`. The workflow's README validation step also passed locally.
 
 The [README](../README.md#test) describes implementation tests and a CMake sanitizer build. Those commands require the private source checkout.
